@@ -3,12 +3,12 @@ const express = require('express');
 const cors = require('cors');
 const { sequelize } = require('./models');
 
-const loggerMiddleware = require('./middlewares/logger');
-const errorHandler = require('./middlewares/errorHandler');
+const loggerMiddleware = require('./middlewares/logger.middleware');
+const errorMiddleware = require('./middlewares/error.middleware');
 
-const refereeRoutes = require('./routes/referee.routes');
+const arbitreRoutes = require('./routes/arbitre.routes');
 const matchRoutes = require('./routes/match.routes');
-const assignmentRoutes = require('./routes/assignment.routes');
+const affectationRoutes = require('./routes/affectation.routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -19,12 +19,12 @@ app.use(express.json());
 app.use(loggerMiddleware);
 
 // Routes
-app.use('/api/referees', refereeRoutes);
+app.use('/api/arbitres', arbitreRoutes);
 app.use('/api/matches', matchRoutes);
-app.use('/api/assignments', assignmentRoutes);
+app.use('/api/affectations', affectationRoutes);
 
 // Error Handling Middleware (must be last)
-app.use(errorHandler);
+app.use(errorMiddleware);
 
 // Database connection & Server Start
 sequelize.sync({ alter: true }) // Using alter to adjust schema if needed

@@ -1,37 +1,36 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-const Match = sequelize.define('Match', {
+const Arbitre = sequelize.define('Arbitre', {
   id: {
     type: DataTypes.INTEGER,
     autoIncrement: true,
     primaryKey: true,
   },
-  date: {
-    type: DataTypes.DATE,
+  firstName: {
+    type: DataTypes.STRING,
     allowNull: false,
+    validate: { notEmpty: true },
   },
-  stadium: {
+  lastName: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    validate: { notEmpty: true },
+  },
+  nationality: {
     type: DataTypes.STRING,
     allowNull: false,
   },
-  homeTeam: {
-    type: DataTypes.STRING,
-    allowNull: false,
-  },
-  awayTeam: {
-    type: DataTypes.STRING,
+  role: {
+    type: DataTypes.ENUM('Principal', 'Assistant', 'VAR'),
     allowNull: false,
   },
 }, {
-  tableName: 'matches',
+  tableName: 'arbitres',
   timestamps: true,
   indexes: [
-    {
-      fields: ['date'],
-      name: 'idx_match_date'
-    }
+    { fields: ['nationality'], name: 'idx_arbitre_nationalite' }
   ]
 });
 
-module.exports = Match;
+module.exports = Arbitre;

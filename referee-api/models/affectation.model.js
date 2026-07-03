@@ -1,17 +1,17 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
-const Assignment = sequelize.define('Assignment', {
+const Affectation = sequelize.define('Affectation', {
   id: {
     type: DataTypes.INTEGER,
     autoIncrement: true,
     primaryKey: true,
   },
-  refereeId: {
+  arbitreId: {
     type: DataTypes.INTEGER,
     allowNull: false,
     references: {
-      model: 'referees',
+      model: 'arbitres',
       key: 'id'
     },
     onUpdate: 'CASCADE',
@@ -30,11 +30,10 @@ const Assignment = sequelize.define('Assignment', {
   position: {
     type: DataTypes.STRING,
     allowNull: false,
-    // e.g., 'Main Referee', 'Line 1', 'VAR'
   }
 }, {
-  tableName: 'assignments',
+  tableName: 'affectations',
   timestamps: true
 });
 
-module.exports = Assignment;
+module.exports = Affectation;

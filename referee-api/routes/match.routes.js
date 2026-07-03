@@ -6,7 +6,7 @@ const {
   updateMatch,
   deleteMatch
 } = require('../controllers/match.controller');
-const validate = require('../middlewares/validate');
+const validateMiddleware = require('../middlewares/validate.middleware');
 const Joi = require('joi');
 
 const router = express.Router();
@@ -20,11 +20,11 @@ const matchSchema = Joi.object({
 
 router.route('/')
   .get(getAllMatches)
-  .post(validate(matchSchema), createMatch);
+  .post(validateMiddleware(matchSchema), createMatch);
 
 router.route('/:id')
   .get(getMatchById)
-  .put(validate(matchSchema), updateMatch)
+  .put(validateMiddleware(matchSchema), updateMatch)
   .delete(deleteMatch);
 
 module.exports = router;

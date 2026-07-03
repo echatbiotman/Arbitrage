@@ -22,7 +22,7 @@ exports.getMatchById = async (req, res, next) => {
   try {
     const match = await Match.findByPk(req.params.id);
     if (!match) {
-      return res.status(404).json({ success: false, error: 'Match not found' });
+      return res.status(404).json({ success: false, error: 'Match non trouvé' });
     }
     res.status(200).json({ success: true, data: match });
   } catch (error) {
@@ -34,7 +34,7 @@ exports.updateMatch = async (req, res, next) => {
   try {
     const match = await Match.findByPk(req.params.id);
     if (!match) {
-      return res.status(404).json({ success: false, error: 'Match not found' });
+      return res.status(404).json({ success: false, error: 'Match non trouvé' });
     }
     await match.update(req.body);
     res.status(200).json({ success: true, data: match });
@@ -47,7 +47,7 @@ exports.deleteMatch = async (req, res, next) => {
   try {
     const match = await Match.findByPk(req.params.id);
     if (!match) {
-      return res.status(404).json({ success: false, error: 'Match not found' });
+      return res.status(404).json({ success: false, error: 'Match non trouvé' });
     }
     await match.destroy();
     res.status(200).json({ success: true, data: {} });

@@ -13,7 +13,6 @@ const sequelize = new Sequelize(
   }
 );
 
-// Test the connection
 sequelize
   .authenticate()
   .then(() => {

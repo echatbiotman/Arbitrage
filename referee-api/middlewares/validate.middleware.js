@@ -1,6 +1,4 @@
-// A simple custom validation middleware example
-// You could also use libraries like Joi or express-validator here.
-const validate = (schema) => {
+const validateMiddleware = (schema) => {
   return (req, res, next) => {
     const { error } = schema.validate(req.body, { abortEarly: false });
     if (error) {
@@ -11,4 +9,4 @@ const validate = (schema) => {
   };
 };
 
-module.exports = validate;
+module.exports = validateMiddleware;

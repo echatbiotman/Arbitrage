@@ -1,17 +1,15 @@
-const errorHandler = (err, req, res, next) => {
+const errorMiddleware = (err, req, res, next) => {
   console.error(err.stack);
 
-  // Default status code and message
   let statusCode = err.statusCode || 500;
-  let message = err.message || 'Internal Server Error';
+  let message = err.message || 'Erreur Interne du Serveur';
 
-  // Specific Sequelize errors
   if (err.name === 'SequelizeValidationError') {
     statusCode = 400;
     message = err.errors.map(e => e.message).join(', ');
   } else if (err.name === 'SequelizeUniqueConstraintError') {
     statusCode = 409;
-    message = 'Resource already exists.';
+    message = 'La ressource existe déjà.';
   }
 
   res.status(statusCode).json({
@@ -23,4 +21,4 @@ const errorHandler = (err, req, res, next) => {
   });
 };
 
-module.exports = errorHandler;
+module.exports = errorMiddleware;
